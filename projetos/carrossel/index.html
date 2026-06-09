@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Interativo Atualizado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+        }
+        .galeria-container {
+             width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #000;
+            transition: background-color 0.6s ease;
+        }
+        .carousel-item {
+            height: 80vh;
+            max-height: 800px;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .carousel-caption {
+            bottom: 30px;
+        }
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            filter: drop-shadow(0px 0px 5px rgba(0,0,0,0.8));
+        }
+    </style>
+</head>
+<body>
+
+    <div class="galeria-container">
+        <div id="portfolioCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="2"></button>
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="3"></button>
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="4"></button>
+                <button type="button" data-bs-target="#portfolioCarousel" data-bs-slide-to="5"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="img/projeto1.jpg" alt="Cockpit de Carro de Corrida Full Time Sports">
+                    <div class="carousel-caption">
+                        <button class="btn btn-light btn-lg px-4 shadow" data-bs-toggle="modal" data-bs-target="#modalFoto1">Ver Detalhes</button>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="img/projeto2.jpg" alt="Ramos de Cerejeira em Flor contra o Céu Azul">
+                    <div class="carousel-caption">
+                        <button class="btn btn-light btn-lg px-4 shadow" data-bs-toggle="modal" data-bs-target="#modalFoto2">Ver Detalhes</button>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="img/projeto3.jpg" alt="Turista Olhando para Cima em um Vale Montanhoso">
+                    <div class="carousel-caption">
+                        <button class="btn btn-light btn-lg px-4 shadow" data-bs-toggle="modal" data-bs-target="#modalFoto3">Ver Detalhes</button>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="img/projeto4.jpg" alt="Pinheiro Alto com a Lua Cheia ao Fundo">
+                    <div class="carousel-caption">
+                        <button class="btn btn-light btn-lg px-4 shadow" data-bs-toggle="modal" data-bs-target="#modalFoto4">Ver Detalhes</button>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="img/projeto5.jpg" alt="Templo Taoísta nas Filipinas com Dragão de Jardim">
+                    <div class="carousel-caption">
+                        <button class="btn btn-light btn-lg px-4 shadow" data-bs-toggle="modal" data-bs-target="#modalFoto5">Ver Detalhes</button>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="img/projeto6.jpg" alt="Frente de um Jaguar XF Branco com Placa da Índia">
+                    <div class="carousel-caption">
+                        <button class="btn btn-light btn-lg px-4 shadow" data-bs-toggle="modal" data-bs-target="#modalFoto6">Ver Detalhes</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#portfolioCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#portfolioCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFoto1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Engenharia de Pista: Cockpit de Corrida</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Uma visão interna detalhada do cockpit de um carro de competição da Stock Car (Full Time Sports). A imagem destaca o painel em fibra de carbono, o volante repleto de botões coloridos e seletores, e uma tela exibindo o traçado do circuito de Interlagos com dados de tempo de volta. Ao fundo, fora da janela, vê-se a movimentação nos boxes.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFoto2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">A Explosão Rosa da Primavera</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Uma perspectiva vertical que captura a beleza efêmera das cerejeiras em flor (Sakura). Múltiplos galhos densamente carregados com flores rosa vibrante e repletas de pétalas se estendem em direção a um céu azul limpo e brilhante, evocando uma sensação de renovação e tranquilidade natural.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFoto3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">A Imensidão dos Alpes</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Uma cena de aventura emoldurada por uma cordilheira alpina monumental e verdejante. Um jovem turista, usando uma mochila rosa e uma bandana, para em uma estrada de cascalho e olha para cima, admirando o cume da montanha contra o céu azul com uma única nuvem. No vale, uma pequena casa de campo pontua a paisagem bucólica.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFoto4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sentinela da Noite</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Uma composição minimalista e serena em "low-key". A foto captura a silhueta escura e texturizada de um pinheiro alto e imponente contra o céu crepuscular de azul profundo. À direita da árvore, a lua cheia brilha com detalhes visíveis, criando um contraste dramático entre a natureza terrestre e o corpo celeste.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFoto5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Arquitetura Sagrada em Cebu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Uma vista do Cebu Taoist Temple nas Filipinas. A imagem foca na estrutura principal do templo com seus telhados ornamentados de estilo chinês, corrimãos brancos e detalhes em verde e vermelho, sob um céu azul brilhante. Em primeiro plano, no jardim gramado, uma estátua colorida de um dragão serpenteia pela encosta.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFoto6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Design e Luxo Automotivo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Um close-up frontal de um luxuoso Jaguar XF branco estacionado em uma rua com iluminação dramática de fim de tarde. A foto destaca a icônica grade do radiador com o emblema da Jaguar, os faróis LED afilados e a placa de licenciamento indiana ("MH02ER2626"), transmitindo uma sensação de sofisticação e poder.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const carousel = document.getElementById('portfolioCarousel');
+const container = document.querySelector('.galeria-container');
+
+function getAverageColor(img) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = 50;
+    canvas.height = 50;
+
+    ctx.drawImage(img, 0, 0, 50, 50);
+
+    const pixels = ctx.getImageData(0, 0, 50, 50).data;
+
+    let r = 0, g = 0, b = 0, total = 0;
+
+    for (let i = 0; i < pixels.length; i += 4) {
+        r += pixels[i];
+        g += pixels[i + 1];
+        b += pixels[i + 2];
+        total++;
+    }
+
+    container.style.backgroundColor =
+        `rgb(${Math.round(r/total)}, ${Math.round(g/total)}, ${Math.round(b/total)})`;
+}
+
+function atualizarCor() {
+    const img = document.querySelector('.carousel-item.active img');
+    if (img) getAverageColor(img);
+}
+
+window.addEventListener('load', atualizarCor);
+
+carousel.addEventListener('slid.bs.carousel', atualizarCor);
+</script>
+</body>
+</html>

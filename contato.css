@@ -1,0 +1,164 @@
+:root {
+    --bg: #080808;
+    --card: #111111;
+    --green: #00ff88;
+    --text: #ffffff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Segoe UI, sans-serif;
+    overflow-x: hidden;
+}
+
+.navbar {
+    background: #000;
+    border-bottom: 1px solid rgba(0, 255, 136, .2);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.glow {
+    color: var(--green);
+    text-shadow: 0 0 15px var(--green);
+}
+
+.foto-perfil {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--green);
+    box-shadow: 0 0 30px rgba(0, 255, 136, .5);
+}
+
+.btn-gx {
+    background: var(--green);
+    color: #000;
+    font-weight: bold;
+}
+
+.btn-gx:hover {
+    background: #00d672;
+    color: #000;
+}
+
+.section-title {
+    color: var(--green);
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.card-gx {
+    color: #ffffff;
+    background: var(--card);
+    border: 1px solid rgba(0, 255, 136, .2);
+    transition: .3s;
+}
+
+.card-gx:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 255, 136, .2);
+}
+
+.progress {
+    height: 12px;
+    background: #222;
+}
+
+.progress-bar {
+    background: var(--green);
+}
+
+.social-icon {
+    font-size: 1.6rem;
+    color: var(--green);
+    margin-right: 15px;
+}
+
+.social-icon:hover {
+    color: white;
+}
+
+footer {
+    border-top: 1px solid rgba(0, 255, 136, .2);
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: .8s;
+}
+
+/* ESTILOS DO ACCORDION */
+.accordion-item {
+    background: #111;
+    border: 1px solid rgba(0, 255, 136, .3);
+}
+
+.accordion-button {
+    background: #111 !important;
+    color: #fff !important;
+    font-weight: bold;
+}
+
+.accordion-button:not(.collapsed) {
+    background: #111 !important;
+    color: var(--green) !important;
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: var(--green);
+}
+
+.accordion-button::after {
+    filter: invert(1);
+}
+
+.accordion-body {
+    background: #0d0d0d;
+}
+
+/* CARROSSEL PREMIUM AMPLIADO */
+.galeria-container-portfolio {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #000;
+    position: relative;
+    margin-top: 20px;
+}
+
+.carousel-img-fix {
+    height: 480px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .carousel-img-fix {
+        height: 280px;
+    }
+}
+
+.card-gx.dinamic-card {
+    transition: border-color 0.6s ease, box-shadow 0.6s ease, background 0.6s ease;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: drop-shadow(0px 0px 5px rgba(0, 0, 0, 0.9));
+    width: 2.5rem;
+    height: 2.5rem;
+}

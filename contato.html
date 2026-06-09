@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Portfolio Damazio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --bg: #080808;
+            --card: #111111;
+            --green: #00ff88;
+            --text: #ffffff;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Segoe UI, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            background: #000;
+            border-bottom: 1px solid rgba(0, 255, 136, .2);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .glow {
+            color: var(--green);
+            text-shadow: 0 0 15px var(--green);
+        }
+
+        .foto-perfil {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--green);
+            box-shadow: 0 0 30px rgba(0, 255, 136, .5);
+        }
+
+        .btn-gx {
+            background: var(--green);
+            color: #000;
+            font-weight: bold;
+        }
+
+        .btn-gx:hover {
+            background: #00d672;
+            color: #000;
+        }
+
+        .section-title {
+            color: var(--green);
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .card-gx {
+            color: #ffffff;
+            background: var(--card);
+            border: 1px solid rgba(0, 255, 136, .2);
+            transition: .3s;
+        }
+
+        .card-gx:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 255, 136, .2);
+        }
+
+        .progress {
+            height: 12px;
+            background: #222;
+        }
+
+        .progress-bar {
+            background: var(--green);
+        }
+
+        .social-icon {
+            font-size: 1.6rem;
+            color: var(--green);
+            margin-right: 15px;
+        }
+
+        .social-icon:hover {
+            color: white;
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: .8s;
+        }
+
+        /* ESTILOS DO ACCORDION */
+        .accordion-item {
+            background: #111;
+            border: 1px solid rgba(0, 255, 136, .3);
+        }
+
+        .accordion-button {
+            background: #111 !important;
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: #111 !important;
+            color: var(--green) !important;
+            box-shadow: none;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--green);
+        }
+
+        .accordion-button::after {
+            filter: invert(1);
+        }
+
+        .accordion-body {
+            background: #0d0d0d;
+        }
+
+        /* CARROSSEL PREMIUM AMPLIADO */
+        .galeria-container-portfolio {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #000;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .carousel-img-fix {
+            height: 480px;
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-img-fix {
+                height: 280px;
+            }
+        }
+
+        .card-gx.dinamic-card {
+            transition: border-color 0.6s ease, box-shadow 0.6s ease, background 0.6s ease;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: drop-shadow(0px 0px 5px rgba(0, 0, 0, 0.9));
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+
+        /* ESTILOS DO NOVO RODAPÉ PREMIUM */
+        .custom-footer {
+            background-color: #0d0e12; /* Grafite profundo que combina com preto e verde neon */
+            border-top: 1px solid rgba(0, 255, 136, 0.15);
+            color: #ffffff;
+        }
+
+        .footer-email {
+            color: var(--green);
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .footer-email:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px var(--green);
+        }
+
+        .logo-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .logo-label {
+            font-size: 0.75rem;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .footer-logo-img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(30%) brightness(90%);
+            transition: 0.3s;
+        }
+
+        .footer-logo-img:hover {
+            filter: grayscale(0%) brightness(100%);
+        }
+
+        /* Ajuste fino para a logo da Vetroresina ficar mais visível no fundo escuro */
+        .img-vetro {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 5px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold glow" href="#">Damazio</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero container">
+        <div class="row align-items-center w-100">
+            <div class="col-lg-5 text-center">
+                <img src="img/damazio.png" class="foto-perfil" alt="Minha Foto">
+            </div>
+            <div class="col-lg-7">
+                <h1 class="display-3 fw-bold">Olá, eu sou <span class="glow">Damazio</span></h1>
+                <h3 class="text-secondary mb-4">Desenvolvedor</h3>
+                <p class="lead">Crio interfaces modernas, responsivas e focadas em experiência do usuário.</p>
+                
+                <div class="mt-4">
+                    <a href="https://github.com/kawan3030" target="_blank" class="social-icon"><i class="bi bi-github"></i></a>
+                    <a href="https://www.linkedin.com/in/kawan-damazio-a08441415/" target="_blank" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                </div> 
+
+                <div class="mt-4">
+                    <a href="#projetos" class="btn btn-gx me-2">Ver Projetos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="container py-5 hidden">
+        <h2 class="section-title">Informações</h2>
+        <div class="accordion accordion-flush" id="portfolioAccordion">
+
+            <!-- SEÇÃO SOBRE MIM EXPANDIDA COM COLUNA SENAI EAD -->
+            <div class="accordion-item bg-dark border-success">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#sobreCollapse">
+                        <i class="bi bi-person-fill me-2 text-success"></i> Sobre Mim e Qualificações
+                    </button>
+                </h2>
+                <div id="sobreCollapse" class="accordion-collapse collapse" data-bs-parent="#portfolioAccordion">
+                    <div class="accordion-body text-light">
+                        <div class="row g-4">
+                            <!-- Coluna Esquerda: Seu Perfil Original -->
+                            <div class="col-lg-6">
+                                <h4 class="text-success fw-bold mb-3"><i class="bi bi-file-earmark-person"></i> Perfil Resumido</h4>
+                                <p>Sou desenvolvedor com domínio em quatro linguagens principais: <strong>Java, JavaScript, Python e SQL</strong>.</p>
+                                <p>Tenho 18 anos, estou cursando Desenvolvimento de Sistemas (DS), sou formado em 6 cursos do mesmo segmento e possuo duas Iniciações Científicas (IC) realizadas na UNESP.</p>
+                            </div>
+
+                            <!-- Coluna Direita: Cursos Gratuitos e Rápidos SENAI EAD -->
+                            <div class="col-lg-6">
+                                <h4 class="text-success fw-bold mb-3"><i class="bi bi-award"></i> Cursos de Extensão do SENAI</h4>
+                                <ul class="list-group list-group-flush bg-transparent">
+                                    <li class="list-group-item bg-transparent text-light border-secondary-subtle px-0 py-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                                        <strong>Desvendando a Inteligência Artificial</strong> <span class="badge bg-secondary ms-1"></span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-light border-secondary-subtle px-0 py-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                                        <strong>Desvendando a Blockchain</strong> <span class="badge bg-secondary ms-1"></span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-light border-secondary-subtle px-0 py-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                                        <strong>Privacidade e Proteção de Dados (LGPD)</strong> <span class="badge bg-secondary ms-1"></span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-light border-secondary-subtle px-0 py-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                                        <strong>Empreendedorismo e Inovação</strong> <span class="badge bg-secondary ms-1"></span>
+                                    </li>
+                                    <li class="list-group-item bg-transparent text-light border-0 px-0 py-2">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i> 
+                                        <strong>Propriedade Intelectual</strong> <span class="badge bg-secondary ms-1"></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item bg-dark border-success mt-3">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#projetosCollapse">
+                        <i class="bi bi-code-slash me-2 text-success"></i> Projetos
+                    </button>
+                </h2>
+                <div id="projetosCollapse" class="accordion-collapse collapse" data-bs-parent="#portfolioAccordion">
+                    <div class="accordion-body">
+                        <div class="row g-4">
+                            
+                            <div class="col-12 col-lg-8 mx-auto">
+                                <div class="card card-gx p-4 dinamic-card" id="cardArtJs">
+                                    <div class="galeria-container-portfolio">
+                                        <div id="carouselArt" class="carousel slide">
+                                            
+                                            <div class="carousel-indicators">
+                                                <button type="button" data-bs-target="#carouselArt" data-bs-slide-to="0" class="active"></button>
+                                                <button type="button" data-bs-target="#carouselArt" data-bs-slide-to="1"></button>
+                                                <button type="button" data-bs-target="#carouselArt" data-bs-slide-to="2"></button>
+                                                <button type="button" data-bs-target="#carouselArt" data-bs-slide-to="3"></button>
+                                                <button type="button" data-bs-target="#carouselArt" data-bs-slide-to="4"></button>
+                                                <button type="button" data-bs-target="#carouselArt" data-bs-slide-to="5"></button>
+                                            </div>
+                                            
+                                            <div class="carousel-inner">
+                                                <div class="carousel-item active">
+                                                    <img src="img/trabalho1.png" class="d-block w-100 carousel-img-fix" alt="Projeto 1">
+                                                </div>
+                                                <div class="carousel-item">
+                                                    <img src="img/trabalho2.png" class="d-block w-100 carousel-img-fix" alt="Projeto 2">
+                                                </div>
+                                                <div class="carousel-item">
+                                                    <img src="img/trabalho3.png" class="d-block w-100 carousel-img-fix" alt="Projeto 3">
+                                                </div>
+                                                <div class="carousel-item">
+                                                    <img src="img/trabalho4.png" class="d-block w-100 carousel-img-fix" alt="Projeto 4">
+                                                </div>
+                                                <div class="carousel-item">
+                                                    <img src="img/trabalho5.png" class="d-block w-100 carousel-img-fix" alt="Projeto 5">
+                                                </div>
+                                                <div class="carousel-item">
+                                                    <img src="img/trabalho6.png" class="d-block w-100 carousel-img-fix" alt="Projeto 6">
+                                                </div>
+                                            </div>
+                                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselArt" data-bs-slide="prev">
+                                                <span class="carousel-control-prev-icon"></span>
+                                            </button>
+                                            <button class="carousel-control-next" type="button" data-bs-target="#carouselArt" data-bs-slide="next">
+                                                <span class="carousel-control-next-icon"></span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="container py-5 hidden">
+        <h2 class="section-title">Contato</h2>
+        
+        <form id="meuFormularioContato" class="col-lg-8 contact-form">
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="nome" class="form-label text-secondary small">Nome *</label>
+                    <input type="text" id="nome" class="form-control" placeholder="Ex: João" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="sobrenome" class="form-label text-secondary small">Sobrenome *</label>
+                    <input type="text" id="sobrenome" class="form-control" placeholder="Ex: Silva" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label text-secondary small">E-mail *</label>
+                <input type="email" id="email" class="form-control" placeholder="Ex: joao@email.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="assunto" class="form-label text-secondary small">Assunto Desejado *</label>
+                <input type="text" id="assunto" class="form-control" placeholder="Ex: Orçamento de Site" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="mensagem" class="form-label text-secondary small">Sua Mensagem *</label>
+                <textarea id="mensagem" rows="5" class="form-control" placeholder="Escreva aqui os detalhes..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gx px-4 py-2">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <!-- NOVO RODAPÉ AMPLIADO E PERSONALIZADO -->
+    <footer class="custom-footer py-5">
+        <div class="container">
+            <div class="row align-items-center gy-4">
+                
+                <!-- Canto Esquerdo: Seu E-mail -->
+                <div class="col-md-6 text-center text-md-start">
+                    <h5 class="text-secondary small text-uppercase fw-bold mb-2">Contato Direto</h5>
+                    <a href="mailto:SEU_EMAIL_AQUI@GMAIL.COM" id="footerEmailLink" class="footer-email">
+                        <i class="bi bi-envelope-fill me-2"></i>kawan.damazio2007@gmail.com
+                    </a>
+                </div>
+
+                <!-- Canto Direito: Logos Organizacionais -->
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="footer-logos d-flex flex-column align-items-center align-items-md-end gap-3">
+                        
+                        <!-- Logo SENAI -->
+                        <div class="logo-wrap">
+                            <span class="logo-label"></span>
+                            <img src="img/senaisp.png" alt="Logo SENAI" class="img-fluid footer-logo-img">
+                        </div>
+                        
+                        <!-- Logo Vetroresina -->
+                        <div class="logo-wrap">
+                            <span class="logo-label"></span>
+                            <img src="img/vetro.jpg" alt="Logo Vetroresina" class="img-fluid footer-logo-img img-vetro">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Linha Fina de Divisão e Copyright -->
+            <hr class="border-secondary-subtle my-4 opacity-25">
+            
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // INTERSECTION OBSERVER (ANIMAÇÃO SCROLL)
+        const hiddenElements = document.querySelectorAll(".hidden");
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add("show");
+                }
+            });
+        });
+        hiddenElements.forEach(el => observer.observe(el));
+
+        // CONTROLE DO CARROSSEL VIA JS (CORREÇÃO DE TEMPO E LOOP)
+        const myCarousel = document.getElementById('carouselArt');
+        const cardContainer = document.getElementById('cardArtJs');
+        let bootstrapCarouselInstance = null;
+
+        if (myCarousel) {
+            bootstrapCarouselInstance = new bootstrap.Carousel(myCarousel, {
+                interval: 2000,
+                ride: 'carousel',
+                pause: false
+            });
+        }
+
+        // LÓGICA DO GLOW DINÂMICO
+        function getAverageColor(img) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 50;
+            canvas.height = 50;
+
+            ctx.drawImage(img, 0, 0, 50, 50);
+            const data = ctx.getImageData(0, 0, 50, 50).data;
+
+            let r = 0, g = 0, b = 0, count = 0;
+            for (let i = 0; i < data.length; i += 4) {
+                r += data[i];
+                g += data[i + 1];
+                b += data[i + 2];
+                count++;
+            }
+
+            r = Math.round(r / count);
+            g = Math.round(g / count);
+            b = Math.round(b / count);
+
+            if (r < 30 && g < 30 && b < 30) {
+                return { rgb: '0, 255, 136' };
+            }
+            return { rgb: `${r}, ${g}, ${b}` };
+        }
+
+        function updateCardEffect() {
+            if (!myCarousel) return;
+            const activeImg = myCarousel.querySelector('.carousel-item.active img');
+            if (!activeImg) return;
+
+            if (!activeImg.complete) {
+                activeImg.onload = updateCardEffect;
+                return;
+            }
+
+            const colorData = getAverageColor(activeImg);
+            
+            if (cardContainer) {
+                cardContainer.style.borderColor = `rgba(${colorData.rgb}, 0.6)`;
+                cardContainer.style.boxShadow = `0 0 35px rgba(${colorData.rgb}, 0.4)`;
+                cardContainer.style.background = `linear-gradient(145deg, #111111, rgba(${colorData.rgb}, 0.06))`;
+            }
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(updateCardEffect, 150);
+        });
+
+        if (myCarousel) {
+            myCarousel.addEventListener('slid.bs.carousel', updateCardEffect);
+        }
+
+        const projetosCollapse = document.getElementById('projetosCollapse');
+        if (projetosCollapse) {
+            projetosCollapse.addEventListener('shown.bs.collapse', () => {
+                updateCardEffect();
+                if (bootstrapCarouselInstance) {
+                    bootstrapCarouselInstance.cycle();
+                }
+            });
+        }
+
+        // LÓGICA DO MAILTO INTELIGENTE NO FORMULÁRIO
+        const formContato = document.getElementById('meuFormularioContato');
+        if (formContato) {
+            formContato.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const emailDonoDoSite = "SEU_EMAIL_AQUI@GMAIL.COM";
+
+                const nome = document.getElementById('nome').value;
+                const sobrenome = document.getElementById('sobrenome').value;
+                const emailCliente = document.getElementById('email').value;
+                const assuntoDigitado = document.getElementById('assunto').value;
+                const mensagem = document.getElementById('mensagem').value;
+
+                const assuntoEmail = encodeURIComponent(`[Contato Portfólio] - ${assuntoDigitado}`);
+                const corpoEmail = encodeURIComponent(
+                    `Nome Completo: ${nome} ${sobrenome}\n` +
+                    `E-mail de Contato: ${emailCliente}\n\n` +
+                    `Mensagem:\n${mensagem}`
+                );
+
+                window.location.href = `mailto:${emailDonoDoSite}?subject=${assuntoEmail}&body=${corpoEmail}`;
+            });
+        }
+    </script>
+</body>
+</html>
